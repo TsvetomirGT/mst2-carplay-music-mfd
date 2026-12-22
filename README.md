@@ -4,6 +4,10 @@ Shows the **title, artist and album** of what CarPlay is playing on the monochro
 multifunction display (MFA / MFD) of PQ platform Volkswagens, where the stock MIB2 Standard
 (Technisat/Preh, "MST2") only ever shows the words "Apple CarPlay".
 
+![The cluster display showing artist, title and album of a song playing in CarPlay](docs/mfa.jpg)
+
+*Photo of an early build, which had the artist on the first line. The current version puts the title first:*
+
 | | |
 |---|---|
 | Line 1 | title |

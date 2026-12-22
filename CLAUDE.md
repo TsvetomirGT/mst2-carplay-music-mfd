@@ -66,7 +66,7 @@ MQB units use other classes (`mqbab2`), so this patch does not carry over.
 ## Do not commit
 
 - firmware, JXE, IFS, jars, or decompiled Volkswagen sources (`build/` holds some; it is ignored)
-- logs, Toolbox backups or photos from a unit: they can hold serial numbers, locations and phone details
+- logs, Toolbox backups or uncropped photos from a unit: they can hold serial numbers, locations and phone details
 
 ## Helping someone install
 
