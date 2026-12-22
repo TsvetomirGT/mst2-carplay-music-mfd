@@ -1,0 +1,70 @@
+--- a/de/vw/mib/bap/mqbpq/audiosd/functions/CurrentStationInfo.java
++++ b/de/vw/mib/bap/mqbpq/audiosd/functions/CurrentStationInfo.java
+@@ -54,2 +54,3 @@
+         this.setStageInitializer(bAPStageInitializer);
++        CarPlayNowPlaying.register(this);
+         CurrentStationInfo_Status currentStationInfo_Status = this.dequeueBAPEntity();
+@@ -106,6 +107,6 @@
+     private ArrayList getLanguageMap() {
+-        ArrayList<String> arrayList;
++        ArrayList arrayList;
+         if (this._languageMap == null) {
+             this._languageMap = new ObjectObjectOptHashMap();
+-            arrayList = new ArrayList<String>(6);
++            arrayList = new ArrayList(6);
+             arrayList.add(0, "Titel");
+@@ -117,3 +118,3 @@
+             this._languageMap.put("de_DE", arrayList);
+-            arrayList = new ArrayList<String>(6);
++            arrayList = new ArrayList(6);
+             arrayList.add(0, "Track");
+@@ -230,4 +231,4 @@
+         }
+-        if ((arrayList = (ArrayList<String>)this._languageMap.get(this.getInstrumentClusterIsLanguage())) == null) {
+-            arrayList = (ArrayList<String>)this._languageMap.get("en_GB");
++        if ((arrayList = (ArrayList)this._languageMap.get(this.getInstrumentClusterIsLanguage())) == null) {
++            arrayList = (ArrayList)this._languageMap.get("en_GB");
+         }
+@@ -386,2 +387,19 @@
+             case 2: {
++                if (CarPlayNowPlaying.hasData()) {
++                    // 1 = title, 2 = artist, 3 = album
++                    String artist = CarPlayNowPlaying.getArtist();
++                    String album = CarPlayNowPlaying.getAlbum();
++                    currentStationInfo_Status.infotext_1.setContent(CarPlayNowPlaying.getTitle());
++                    if (artist.length() != 0) {
++                        currentStationInfo_Status.infotext_2.setContent(artist);
++                    } else {
++                        currentStationInfo_Status.infotext_2.setEmptyString();
++                    }
++                    if (album.length() != 0) {
++                        currentStationInfo_Status.infotext_3.setContent(album);
++                    } else {
++                        currentStationInfo_Status.infotext_3.setEmptyString();
++                    }
++                    return;
++                }
+                 string = APPLE_CAR_PLAY_NAME;
+@@ -429,3 +447,3 @@
+         int n = this.getCurrentTrackNumber();
+-        currentStationInfo_Status.infotext_1.setContent(n != 0 ? this.getLanguageString(0) + " " + n : "");
++        currentStationInfo_Status.infotext_1.setContent(n != 0 ? new StringBuffer().append(this.getLanguageString(0)).append(" ").append(n).toString() : "");
+         currentStationInfo_Status.infotext_2.setEmptyString();
+@@ -468,3 +486,3 @@
+                         int n2 = this.getDvdChapterCount();
+-                        currentStationInfo_Status.infotext_1.setContent(this.getLanguageString(1) + " " + n + "/" + n2);
++                        currentStationInfo_Status.infotext_1.setContent(new StringBuffer().append(this.getLanguageString(1)).append(" ").append(n).append("/").append(n2).toString());
+                         currentStationInfo_Status.infotext_2.setEmptyString();
+@@ -679,2 +697,12 @@
+     }
++
++    void carPlayNowPlayingChanged() {
++        try {
++            if (this.lastAudioComponent == 6) {
++                this.getUpdateTimer().retrigger(1);
++            }
++        }
++        catch (Throwable throwable) {
++        }
++    }
+ 

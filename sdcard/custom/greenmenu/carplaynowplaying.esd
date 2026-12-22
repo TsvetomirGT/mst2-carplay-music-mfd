@@ -1,0 +1,28 @@
+###########################################################################################
+# Custom Green Engineering Menu screen: CarPlayNowPlaying
+# Main -> MIB STD2 Toolbox Main -> Customization -> CarPlay now playing
+###########################################################################################
+screen CarPlay_now_playing Customization
+
+keyValue
+    value   String sys 0x00000000 0
+    label   "CarPlay title/artist/album on the cluster instead of 'Apple CarPlay'."
+	poll 	0
+
+keyValue
+    value   String sys 0x00000000 0
+    label   "Only for HMI H29.319.93 / H29.319.120. Reboot after enable/disable."
+	poll 	0
+
+keyValue
+    value   String sys 0x00000000 0
+	label	""
+	poll    0
+
+script
+	value 	sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/activate_carplaynowplaying.sh"
+	label 	"Enable CarPlayNowPlaying"
+
+script
+	value 	sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/deactivate_carplaynowplaying.sh"
+	label 	"Disable CarPlayNowPlaying"

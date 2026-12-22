@@ -1,0 +1,11 @@
+# build output, and anything that comes out of the car maker's firmware
+/build/
+/dist/
+*.jar
+*.jxe
+*.ifs
+*.class
+# written to the SD card by the unit; may hold personal data
+*_backup/
+*.log
+.DS_Store
